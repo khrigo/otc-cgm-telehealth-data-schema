@@ -5,6 +5,14 @@ type: software
 version: "1.0.0"
 date-released: "2026-12-22"
 license: MIT
+doi: "10.5281/zenodo.25539412"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25539412"
+    description: "Zenodo archive of version 1.0.1"
+  - type: doi
+    value: "10.5281/zenodo.25539411"
+    description: "Zenodo concept DOI (all versions)"
 authors:
   - family-names: Khrypchenko
     given-names: Ihor

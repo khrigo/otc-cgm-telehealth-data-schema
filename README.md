@@ -1,5 +1,7 @@
 # OTC CGM Telehealth Data Schemas
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25539412.svg)](https://doi.org/10.5281/zenodo.25539412)
+
 JSON Schemas, cross-field validation rules and a test suite for integrating over-the-counter continuous glucose monitoring (CGM) into a telehealth weight-management program: device fulfilment, glucose time-series ingestion, coaching alert thresholds and partner webhook reconciliation. This repository is the open-source companion artifact to *"Adding Over-the-Counter Continuous Glucose Monitoring to a Telehealth Weight-Management Program: Partner Review, Fulfilment Integration and Data-Design Considerations"* (DOI: [10.2139/ssrn.7807921](https://doi.org/10.2139/ssrn.7807921)).
 
 > **Disclaimer:** Partner-agnostic architectural templates. All example data is synthetic; no patient data, vendor credentials or proprietary identifiers are included. Threshold values are illustrative and are not medical advice.
