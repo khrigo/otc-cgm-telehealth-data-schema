@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Glucose Alert Threshold Policy",
+  "description": "Program-level thresholds for coaching notifications. Not a substitute for device alarms or clinical judgement.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_id",
+    "unit",
+    "thresholds",
+    "escalation"
+  ],
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "unit": {
+      "enum": [
+        "mg/dL",
+        "mmol/L"
+      ]
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "urgent_low",
+        "low",
+        "high",
+        "urgent_high"
+      ],
+      "properties": {
+        "urgent_low": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "low": {
+          "type": "number"
+        },
+        "high": {
+          "type": "number"
+        },
+        "urgent_high": {
+          "type": "number"
+        }
+      }
+    },
+    "sustain_minutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 240,
+      "default": 15
+    },
+    "time_in_range_target_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "quiet_hours": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "suppress_non_urgent": {
+          "type": "boolean"
+        }
+      }
+    },
+    "escalation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "urgent_route",
+        "non_urgent_route"
+      ],
+      "properties": {
+        "urgent_route": {
+          "enum": [
+            "clinician_queue",
+            "member_push_and_clinician_queue"
+          ]
+        },
+        "non_urgent_route": {
+          "enum": [
+            "coach_queue",
+            "member_push",
+            "digest"
+          ]
+        },
+        "max_alerts_per_day": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

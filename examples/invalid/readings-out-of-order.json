@@ -1,0 +1,21 @@
+{
+  "batch_id": "b_0002",
+  "member_ref": "mbr_4kP9zQ2Rt",
+  "source": {
+    "partner": "partner-a",
+    "device_family": "otc-cgm-15day",
+    "sensor_serial_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "unit": "mg/dL",
+  "readings": [
+    {
+      "ts": "2026-03-05T08:15:00Z",
+      "value": 120
+    },
+    {
+      "ts": "2026-03-05T08:00:00Z",
+      "value": 110
+    }
+  ],
+  "received_at": "2026-03-05T09:00:00Z"
+}

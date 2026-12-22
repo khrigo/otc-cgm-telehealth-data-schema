@@ -1,0 +1,14 @@
+{
+  "policy_id": "bad",
+  "unit": "mg/dL",
+  "thresholds": {
+    "urgent_low": 70,
+    "low": 54,
+    "high": 180,
+    "urgent_high": 250
+  },
+  "escalation": {
+    "urgent_route": "clinician_queue",
+    "non_urgent_route": "digest"
+  }
+}

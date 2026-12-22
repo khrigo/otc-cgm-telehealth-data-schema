@@ -1,0 +1,29 @@
+{
+  "batch_id": "b_0001",
+  "member_ref": "mbr_4kP9zQ2Rt",
+  "source": {
+    "partner": "partner-a",
+    "device_family": "otc-cgm-15day",
+    "sensor_serial_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "unit": "mg/dL",
+  "sampling_interval_minutes": 15,
+  "readings": [
+    {
+      "ts": "2026-03-05T08:00:00Z",
+      "value": 96,
+      "trend": "flat"
+    },
+    {
+      "ts": "2026-03-05T08:15:00Z",
+      "value": 132,
+      "trend": "rising"
+    },
+    {
+      "ts": "2026-03-05T08:30:00Z",
+      "value": 158,
+      "trend": "rising_fast"
+    }
+  ],
+  "received_at": "2026-03-05T09:00:00Z"
+}

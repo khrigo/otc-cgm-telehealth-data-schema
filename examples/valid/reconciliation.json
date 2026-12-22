@@ -1,0 +1,26 @@
+{
+  "run_id": "rec_20260304",
+  "window_start": "2026-03-03T00:00:00Z",
+  "window_end": "2026-03-04T00:00:00Z",
+  "checks": {
+    "orders_expected": 120,
+    "acks_received": 118,
+    "shipments_received": 110,
+    "data_syncs_expected": 900,
+    "data_syncs_received": 884
+  },
+  "discrepancies": [
+    {
+      "order_id": "ord_aaaa1111",
+      "kind": "missing_ack",
+      "age_hours": 26,
+      "action": "poll_status"
+    },
+    {
+      "order_id": "ord_bbbb2222",
+      "kind": "missing_ack",
+      "age_hours": 30,
+      "action": "escalate_ops"
+    }
+  ]
+}

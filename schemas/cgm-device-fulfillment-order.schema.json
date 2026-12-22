@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OTC CGM Device Fulfillment Order",
+  "description": "Order for over-the-counter CGM sensors shipped to a program member by a fulfilment partner.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "order_id",
+    "idempotency_key",
+    "member_ref",
+    "program",
+    "items",
+    "shipping",
+    "consent",
+    "created_at",
+    "status"
+  ],
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "pattern": "^ord_[A-Za-z0-9]{8,}$"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 16
+    },
+    "member_ref": {
+      "type": "string",
+      "pattern": "^mbr_[A-Za-z0-9]{8,}$",
+      "description": "Pseudonymous member reference; no direct identifiers in fulfilment payloads."
+    },
+    "program": {
+      "enum": [
+        "weight_management",
+        "metabolic_coaching"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sku",
+          "device_family",
+          "quantity",
+          "wear_days"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "device_family": {
+            "type": "string",
+            "description": "Partner-agnostic device family label"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "wear_days": {
+            "type": "integer",
+            "enum": [
+              10,
+              14,
+              15
+            ]
+          },
+          "lot_number": {
+            "type": "string"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "subscription": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cadence_days"
+      ],
+      "properties": {
+        "cadence_days": {
+          "type": "integer",
+          "minimum": 7,
+          "maximum": 90
+        },
+        "next_ship_date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "shipping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country",
+        "region",
+        "postal_code",
+        "service_level"
+      ],
+      "properties": {
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "region": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "service_level": {
+          "enum": [
+            "standard",
+            "expedited",
+            "overnight"
+          ]
+        },
+        "address_token": {
+          "type": "string",
+          "description": "Tokenized address held by the fulfilment partner"
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_sharing",
+        "terms_version",
+        "captured_at"
+      ],
+      "properties": {
+        "data_sharing": {
+          "type": "boolean"
+        },
+        "terms_version": {
+          "type": "string"
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "created",
+        "submitted",
+        "acknowledged",
+        "shipped",
+        "delivered",
+        "cancelled",
+        "failed"
+      ]
+    },
+    "partner_ack_id": {
+      "type": "string"
+    },
+    "tracking": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "carrier": {
+          "type": "string"
+        },
+        "tracking_number": {
+          "type": "string"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "acknowledged",
+              "shipped",
+              "delivered"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "partner_ack_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "shipped",
+              "delivered"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tracking"
+        ]
+      }
+    }
+  ]
+}

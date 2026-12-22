@@ -1,0 +1,9 @@
+{
+  "event_id": "evt_903",
+  "event_type": "order.failed",
+  "partner": "partner-a",
+  "occurred_at": "2026-03-04T12:00:00Z",
+  "received_at": "2026-03-04T12:00:01Z",
+  "signature_verified": true,
+  "payload": {}
+}

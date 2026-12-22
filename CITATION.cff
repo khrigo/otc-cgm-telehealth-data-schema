@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use these schemas in a telehealth or remote-monitoring integration, please cite the accompanying paper."
+title: "OTC CGM Telehealth Data Schemas"
+type: software
+version: "1.0.0"
+date-released: "2026-12-22"
+license: MIT
+authors:
+  - family-names: Khrypchenko
+    given-names: Ihor
+    orcid: "https://orcid.org/0009-0007-4064-1434"
+keywords:
+  - continuous glucose monitoring
+  - telehealth
+  - weight management
+  - JSON Schema
+  - fulfilment
+  - webhooks
+  - data design
+preferred-citation:
+  type: article
+  title: "Adding Over-the-Counter Continuous Glucose Monitoring to a Telehealth Weight-Management Program: Partner Review, Fulfilment Integration and Data-Design Considerations"
+  authors:
+    - family-names: Khrypchenko
+      given-names: Ihor
+      orcid: "https://orcid.org/0009-0007-4064-1434"
+  year: 2026
+  doi: "10.2139/ssrn.7807921"
+  url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7807921"
+  journal: "SSRN Electronic Journal"

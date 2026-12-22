@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Glucose Time-Series Ingestion Batch",
+  "description": "Batch of interstitial glucose readings uploaded from a member's CGM via the partner app or API.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "batch_id",
+    "member_ref",
+    "source",
+    "unit",
+    "readings",
+    "received_at"
+  ],
+  "properties": {
+    "batch_id": {
+      "type": "string"
+    },
+    "member_ref": {
+      "type": "string",
+      "pattern": "^mbr_[A-Za-z0-9]{8,}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "partner",
+        "device_family",
+        "sensor_serial_hash"
+      ],
+      "properties": {
+        "partner": {
+          "type": "string"
+        },
+        "device_family": {
+          "type": "string"
+        },
+        "sensor_serial_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "app_version": {
+          "type": "string"
+        }
+      }
+    },
+    "unit": {
+      "enum": [
+        "mg/dL",
+        "mmol/L"
+      ]
+    },
+    "sampling_interval_minutes": {
+      "type": "integer",
+      "enum": [
+        1,
+        5,
+        15
+      ]
+    },
+    "readings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20160,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ts",
+          "value"
+        ],
+        "properties": {
+          "ts": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "trend": {
+            "enum": [
+              "rising_fast",
+              "rising",
+              "flat",
+              "falling",
+              "falling_fast",
+              "unknown"
+            ]
+          },
+          "quality": {
+            "enum": [
+              "ok",
+              "warmup",
+              "sensor_error",
+              "out_of_range_low",
+              "out_of_range_high"
+            ],
+            "default": "ok"
+          }
+        }
+      }
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

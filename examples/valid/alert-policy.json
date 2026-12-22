@@ -1,0 +1,22 @@
+{
+  "policy_id": "wm-coaching-default",
+  "unit": "mg/dL",
+  "thresholds": {
+    "urgent_low": 54,
+    "low": 70,
+    "high": 180,
+    "urgent_high": 250
+  },
+  "sustain_minutes": 15,
+  "time_in_range_target_pct": 70,
+  "quiet_hours": {
+    "start": "22:00",
+    "end": "07:00",
+    "suppress_non_urgent": true
+  },
+  "escalation": {
+    "urgent_route": "member_push_and_clinician_queue",
+    "non_urgent_route": "digest",
+    "max_alerts_per_day": 4
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "event_id": "evt_901",
+  "event_type": "order.shipped",
+  "partner": "partner-a",
+  "order_id": "ord_7Hq2LmX9a",
+  "occurred_at": "2026-03-03T12:00:00Z",
+  "received_at": "2026-03-03T12:00:02Z",
+  "signature_verified": true,
+  "attempt": 1,
+  "payload": {
+    "tracking_number": "1Z999AA10123456784"
+  },
+  "processing": {
+    "state": "processed",
+    "processed_at": "2026-03-03T12:00:05Z"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "run_id": "rec_bad",
+  "window_start": "2026-03-03T00:00:00Z",
+  "window_end": "2026-03-04T00:00:00Z",
+  "checks": {
+    "orders_expected": 10,
+    "acks_received": 8,
+    "shipments_received": 8
+  },
+  "discrepancies": [
+    {
+      "order_id": "ord_cccc3333",
+      "kind": "missing_ack",
+      "action": "poll_status"
+    }
+  ]
+}

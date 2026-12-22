@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CGM Partner Webhook Event",
+  "description": "Raw-persisted webhook event from a CGM fulfilment or data partner, prior to asynchronous processing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "partner",
+    "occurred_at",
+    "received_at",
+    "signature_verified",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "order.acknowledged",
+        "order.shipped",
+        "order.delivered",
+        "order.failed",
+        "order.cancelled",
+        "data.sync_completed",
+        "device.connected",
+        "device.disconnected"
+      ]
+    },
+    "partner": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string",
+      "pattern": "^ord_[A-Za-z0-9]{8,}$"
+    },
+    "member_ref": {
+      "type": "string",
+      "pattern": "^mbr_[A-Za-z0-9]{8,}$"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signature_verified": {
+      "type": "boolean"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "payload": {
+      "type": "object"
+    },
+    "processing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "pending",
+            "processed",
+            "duplicate",
+            "out_of_order",
+            "failed"
+          ]
+        },
+        "processed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "error": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "pattern": "^order\\."
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "pattern": "^(data|device)\\."
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "member_ref"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CGM Fulfilment Reconciliation Record",
+  "description": "Result of comparing expected partner acknowledgements and shipments against received webhook events.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "window_start",
+    "window_end",
+    "checks",
+    "discrepancies"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "window_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "orders_expected",
+        "acks_received",
+        "shipments_received"
+      ],
+      "properties": {
+        "orders_expected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "acks_received": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shipments_received": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "data_syncs_expected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "data_syncs_received": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "discrepancies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order_id",
+          "kind",
+          "action"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "missing_ack",
+              "missing_shipment",
+              "stale_data_sync",
+              "status_conflict",
+              "duplicate_order"
+            ]
+          },
+          "age_hours": {
+            "type": "number",
+            "minimum": 0
+          },
+          "action": {
+            "enum": [
+              "poll_status",
+              "resubmit",
+              "escalate_ops",
+              "none"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
